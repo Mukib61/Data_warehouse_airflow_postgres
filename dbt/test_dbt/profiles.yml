@@ -1,0 +1,47 @@
+dbt_test:
+  outputs:
+    dev:
+      dbname: postgres
+      host: 172.21.0.10
+      pass: abcd@
+      port: 5432
+      schema: dbt_test
+      threads: 2
+      type: postgres
+      user: sales
+  target: dev
+demo_test:
+  outputs:
+    dev:
+      dbname: postgres
+      host: sales
+      pass: abcd@
+      port: 5432
+      schema: test_bronze
+      threads: 2
+      type: postgres
+      user: sales
+  target: dev
+test_dbt:
+  outputs:
+    dev:
+      dbname: postgres
+      host: 172.21.0.10
+      pass: abcd@
+      port: 5432
+      schema: default
+      threads: 2
+      type: postgres
+      user: sales
+  target: dev
+warehouse:
+  outputs:
+    dev:
+      catalog: warehouse
+      host: dbc-d9736f97-5004.cloud.databricks.com
+      http_path: /sql/1.0/warehouses/94daf5d61d56ea65
+      schema: default
+      threads: 2
+      token: dapib654b9d16ae3c01260f391bb91543db9
+      type: databricks
+  target: dev

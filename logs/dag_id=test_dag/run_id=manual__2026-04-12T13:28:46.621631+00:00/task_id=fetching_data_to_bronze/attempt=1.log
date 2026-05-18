@@ -1,0 +1,17 @@
+{"timestamp":"2026-04-12T13:28:48.729653Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":209}
+{"timestamp":"2026-04-12T13:28:48.730289Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/test.py","logger":"airflow.dag_processing.dagbag.BundleDagBag","filename":"dagbag.py","lineno":469}
+{"timestamp":"2026-04-12T13:28:48.768182Z","level":"info","event":"Data fetching test result: ['raw_orders.csv', 'raw_stores.csv', 'raw_customers.csv', 'raw_items.csv', 'raw_products.csv', 'raw_supplies.csv']","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:28:48.768638Z","level":"info","event":"Data fetching test result for raw_orders.csv: None","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:28:48.768950Z","level":"info","event":"Error executing query for raw_orders.csv: relation \"bronze.raw_orders\" does not exist","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:28:48.769074Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:28:48.769223Z","level":"info","event":"Error executing query for raw_stores.csv: current transaction is aborted, commands ignored until end of transaction block","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:28:48.769327Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:28:48.769474Z","level":"info","event":"Error executing query for raw_customers.csv: current transaction is aborted, commands ignored until end of transaction block","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:28:48.769570Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:28:48.769706Z","level":"info","event":"Error executing query for raw_items.csv: current transaction is aborted, commands ignored until end of transaction block","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:28:48.769795Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:28:48.769935Z","level":"info","event":"Error executing query for raw_products.csv: current transaction is aborted, commands ignored until end of transaction block","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:28:48.770028Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:28:48.770104Z","level":"info","event":"Error executing query for raw_supplies.csv: current transaction is aborted, commands ignored until end of transaction block","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:28:48.770173Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:28:48.769973Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.decorators.python._PythonDecoratedOperator","filename":"python.py","lineno":229}

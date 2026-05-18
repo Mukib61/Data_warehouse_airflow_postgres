@@ -1,0 +1,16 @@
+{"timestamp":"2026-04-12T13:47:13.555735Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":209}
+{"timestamp":"2026-04-12T13:47:13.556326Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/test.py","logger":"airflow.dag_processing.dagbag.BundleDagBag","filename":"dagbag.py","lineno":469}
+{"timestamp":"2026-04-12T13:47:13.588130Z","level":"info","event":"Data fetching test result: ['raw_orders', 'raw_stores', 'raw_customers', 'raw_items', 'raw_products', 'raw_supplies']","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:47:13.588754Z","level":"info","event":"Data fetching test result for raw_orders: None","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:47:13.588904Z","level":"info","event":"Error executing query for raw_orders: [Errno 2] No such file or directory: 'dags/raw_orders'","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:47:13.589046Z","level":"info","event":"Data fetching test result for raw_stores: None","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:47:13.589133Z","level":"info","event":"Error executing query for raw_stores: [Errno 2] No such file or directory: 'dags/raw_stores'","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:47:13.589260Z","level":"info","event":"Data fetching test result for raw_customers: None","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:47:13.589329Z","level":"info","event":"Error executing query for raw_customers: [Errno 2] No such file or directory: 'dags/raw_customers'","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:47:13.589517Z","level":"info","event":"Data fetching test result for raw_items: None","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:47:13.589714Z","level":"info","event":"Error executing query for raw_items: [Errno 2] No such file or directory: 'dags/raw_items'","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:47:13.589805Z","level":"info","event":"Data fetching test result for raw_products: None","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:47:13.589882Z","level":"info","event":"Error executing query for raw_products: [Errno 2] No such file or directory: 'dags/raw_products'","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:47:13.590019Z","level":"info","event":"Data fetching test result for raw_supplies: None","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:47:13.590111Z","level":"info","event":"Error executing query for raw_supplies: [Errno 2] No such file or directory: 'dags/raw_supplies'","logger":"task.stdout"}
+{"timestamp":"2026-04-12T13:47:13.589924Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.decorators.python._PythonDecoratedOperator","filename":"python.py","lineno":229}

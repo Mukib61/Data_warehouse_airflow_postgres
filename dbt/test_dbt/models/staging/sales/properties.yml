@@ -1,0 +1,70 @@
+models:
+  - name: stg_sales__customers
+    columns:
+      - name: customer_id
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_unique
+          - dbt_expectations.expect_column_values_to_not_be_null
+          - dbt_expectations.expect_column_value_lengths_to_equal:
+                value: 36
+      - name: first_name
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_of_type:
+                column_type: character varying
+          
+      - name: last_name
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_of_type:
+                column_type: character varying
+
+
+          
+  - name: stg_sales__orders
+    data_tests:
+      - total_value_equal_to_sum_of_others:
+          col_1: subtotal
+          col_2: tax_paid
+          col_3: order_total
+    columns:
+      - name: order_id
+        data_tests:
+          - dbt_expectations.expect_column_values_to_not_be_null
+      - name: customer_id
+        data_tests: 
+          - relationships:
+             arguments:
+              to: ref('stg_sales__customers')
+              field: customer_id
+      - name: customer_id
+        data_tests: 
+          - relationships:
+             arguments:
+              to: ref('stg_sales__stores')
+              field: store_id
+
+  - name: stg_sales__items
+    columns:
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_sales__orders')
+                field: order_id    
+
+
+  - name: stg_sales__products
+    data_tests:
+      - negative_check:
+          col_name: price 
+
+  - name: stg_sales__supplies
+    data_tests:
+      - negative_check:
+          col_name: item_cost          
+    columns:
+      - name: product_sku
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_sales__products')
+                field: product_sku            

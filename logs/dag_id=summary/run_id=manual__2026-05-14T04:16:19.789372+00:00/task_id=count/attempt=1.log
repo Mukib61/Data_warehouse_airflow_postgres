@@ -1,0 +1,203 @@
+{"timestamp":"2026-05-14T04:16:27.168983Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":209}
+{"timestamp":"2026-05-14T04:16:27.169616Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/summary.py","logger":"airflow.dag_processing.dagbag.BundleDagBag","filename":"dagbag.py","lineno":469}
+{"timestamp":"2026-05-14T04:16:27.467459Z","level":"info","event":"{'loan_account_transaction': ['date_created', 'last_updated', 'transaction_date'], 'savings_account_transaction': ['date_created', 'last_updated', 'transaction_date']}","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.467657Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.467767Z","level":"info","event":"            with","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.467849Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.467923Z","level":"info","event":"                t0 as (","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.468005Z","level":"info","event":"                    select","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.468081Z","level":"info","event":"                        date(date_created) as trx_date,","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.468160Z","level":"info","event":"                        count(*) as date_created_count","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.468227Z","level":"info","event":"                    from loan_account_transaction","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.468296Z","level":"info","event":"                    \twhere office_info_id in (391)","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.468362Z","level":"info","event":"                        and date_created >= '2025-01-01'","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.468427Z","level":"info","event":"                        and date_created < '2025-03-01'","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.468491Z","level":"info","event":"                    group by 1","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.468554Z","level":"info","event":"                )","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.468616Z","level":"info","event":"                ,","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.468679Z","level":"info","event":"                t1 as (","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.468742Z","level":"info","event":"                    select","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.468814Z","level":"info","event":"                        date(last_updated) as trx_date,","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.468885Z","level":"info","event":"                        count(*) as last_updated_count","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.468950Z","level":"info","event":"                    from loan_account_transaction","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.469023Z","level":"info","event":"                    \twhere office_info_id in (391)","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.469099Z","level":"info","event":"                        and date_created >= '2025-01-01'","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.469171Z","level":"info","event":"                        and date_created < '2025-03-01'","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.469237Z","level":"info","event":"                    group by 1","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.469309Z","level":"info","event":"                )","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.469377Z","level":"info","event":"                ,","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.469440Z","level":"info","event":"                t2 as (","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.469506Z","level":"info","event":"                    select","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.469586Z","level":"info","event":"                        date(transaction_date) as trx_date,","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.469665Z","level":"info","event":"                        count(*) as transaction_date_count","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.469737Z","level":"info","event":"                    from loan_account_transaction","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.469802Z","level":"info","event":"                    \twhere office_info_id in (391)","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.469864Z","level":"info","event":"                        and date_created >= '2025-01-01'","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.469930Z","level":"info","event":"                        and date_created < '2025-03-01'","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470004Z","level":"info","event":"                    group by 1","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470072Z","level":"info","event":"                )","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470250Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470318Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470349Z","level":"info","event":"            select","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470376Z","level":"info","event":"                t0.trx_date,","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470401Z","level":"info","event":"                t0.date_created_count","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470425Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470449Z","level":"info","event":"            from t0","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470473Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470495Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470518Z","level":"info","event":"                    inner join t1","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470546Z","level":"info","event":"                        on t0.trx_date = t1.trx_date","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470569Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470593Z","level":"info","event":"                    inner join t2","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470616Z","level":"info","event":"                        on t0.trx_date = t2.trx_date","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470638Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470661Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470683Z","level":"info","event":"            order by 2","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:27.470706Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:16:28.646215Z","level":"info","event":"Running statement: \n            with\n            \n                t0 as (\n                    select\n                        date(date_created) as trx_date,\n                        count(*) as date_created_count\n                    from loan_account_transaction\n                    \twhere office_info_id in (391)\n                        and date_created >= '2025-01-01'\n                        and date_created < '2025-03-01'\n                    group by 1\n                )\n                ,\n                t1 as (\n                    select\n                        date(last_updated) as trx_date,\n                        count(*) as last_updated_count\n                    from loan_account_transaction\n                    \twhere office_info_id in (391)\n                        and date_created >= '2025-01-01'\n                        and date_created < '2025-03-01'\n                    group by 1\n                )\n                ,\n                t2 as (\n                    select\n                        date(transaction_date) as trx_date,\n                        count(*) as transaction_date_count\n                    from loan_account_transaction\n                    \twhere office_info_id in (391)\n                        and date_created >= '2025-01-01'\n                        and date_created < '2025-03-01'\n                    group by 1\n                )\n                \n\n            select\n                t0.trx_date,\n                t0.date_created_count\n\n            from t0\n\n            \n                    inner join t1\n                        on t0.trx_date = t1.trx_date\n                     \n                    inner join t2\n                        on t0.trx_date = t2.trx_date\n                    \n\n            order by 2\n            , parameters: None","logger":"airflow.task.hooks.airflow.providers.postgres.hooks.postgres.PostgresHook","filename":"sql.py","lineno":861}
+{"timestamp":"2026-05-14T04:17:31.609075Z","level":"info","event":"Rows affected: 44","logger":"airflow.task.hooks.airflow.providers.postgres.hooks.postgres.PostgresHook","filename":"sql.py","lineno":879}
+{"timestamp":"2026-05-14T04:17:31.765805Z","level":"info","event":"             0     1","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.765957Z","level":"info","event":"0   2025-01-29   159","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766061Z","level":"info","event":"1   2025-01-30   188","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766143Z","level":"info","event":"2   2025-01-22   197","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766232Z","level":"info","event":"3   2025-02-24   206","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766305Z","level":"info","event":"4   2025-02-02   222","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766372Z","level":"info","event":"5   2025-01-23   229","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766441Z","level":"info","event":"6   2025-01-26   259","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766618Z","level":"info","event":"7   2025-01-05   273","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766680Z","level":"info","event":"8   2025-02-23   287","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766712Z","level":"info","event":"9   2025-02-26   328","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766740Z","level":"info","event":"10  2025-02-27   328","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766766Z","level":"info","event":"11  2025-01-28   336","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766792Z","level":"info","event":"12  2025-01-27   340","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766829Z","level":"info","event":"13  2025-02-25   363","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766854Z","level":"info","event":"14  2025-02-05   366","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766882Z","level":"info","event":"15  2025-01-06   422","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766902Z","level":"info","event":"16  2025-01-01   442","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766925Z","level":"info","event":"17  2025-01-07   452","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766948Z","level":"info","event":"18  2025-02-06   512","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.766970Z","level":"info","event":"19  2025-01-02   524","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767000Z","level":"info","event":"20  2025-02-03   535","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767026Z","level":"info","event":"21  2025-02-04   588","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767049Z","level":"info","event":"22  2025-02-20   677","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767079Z","level":"info","event":"23  2025-01-19   893","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767103Z","level":"info","event":"24  2025-01-20   926","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767137Z","level":"info","event":"25  2025-02-16  1014","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767163Z","level":"info","event":"26  2025-01-15  1043","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767190Z","level":"info","event":"27  2025-01-14  1056","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767216Z","level":"info","event":"28  2025-02-12  1105","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767240Z","level":"info","event":"29  2025-01-12  1148","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767263Z","level":"info","event":"30  2025-02-10  1152","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767288Z","level":"info","event":"31  2025-01-09  1187","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767314Z","level":"info","event":"32  2025-02-18  1188","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767341Z","level":"info","event":"33  2025-01-08  1196","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767366Z","level":"info","event":"34  2025-02-19  1239","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767390Z","level":"info","event":"35  2025-01-13  1261","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767426Z","level":"info","event":"36  2025-01-16  1298","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767467Z","level":"info","event":"37  2025-01-21  1303","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767506Z","level":"info","event":"38  2025-02-17  1352","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767545Z","level":"info","event":"39  2025-02-13  1390","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767584Z","level":"info","event":"40  2025-02-09  1406","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767620Z","level":"info","event":"41  2025-02-11  1454","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767657Z","level":"info","event":"42  2025-01-31  4312","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767695Z","level":"info","event":"43  2025-02-28  4382","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767737Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767785Z","level":"info","event":"            with","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767827Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767865Z","level":"info","event":"                t0 as (","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767901Z","level":"info","event":"                    select","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767940Z","level":"info","event":"                        date(date_created) as trx_date,","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.767980Z","level":"info","event":"                        count(*) as date_created_count","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768044Z","level":"info","event":"                    from savings_account_transaction","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768082Z","level":"info","event":"                    \twhere office_info_id in (391)","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768122Z","level":"info","event":"                        and date_created >= '2025-01-01'","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768161Z","level":"info","event":"                        and date_created < '2025-03-01'","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768204Z","level":"info","event":"                    group by 1","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768249Z","level":"info","event":"                )","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768290Z","level":"info","event":"                ,","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768330Z","level":"info","event":"                t1 as (","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768369Z","level":"info","event":"                    select","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768404Z","level":"info","event":"                        date(last_updated) as trx_date,","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768438Z","level":"info","event":"                        count(*) as last_updated_count","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768472Z","level":"info","event":"                    from savings_account_transaction","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768507Z","level":"info","event":"                    \twhere office_info_id in (391)","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768543Z","level":"info","event":"                        and date_created >= '2025-01-01'","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768580Z","level":"info","event":"                        and date_created < '2025-03-01'","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768615Z","level":"info","event":"                    group by 1","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768650Z","level":"info","event":"                )","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768685Z","level":"info","event":"                ,","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768718Z","level":"info","event":"                t2 as (","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768754Z","level":"info","event":"                    select","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768792Z","level":"info","event":"                        date(transaction_date) as trx_date,","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768827Z","level":"info","event":"                        count(*) as transaction_date_count","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768860Z","level":"info","event":"                    from savings_account_transaction","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768894Z","level":"info","event":"                    \twhere office_info_id in (391)","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768923Z","level":"info","event":"                        and date_created >= '2025-01-01'","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768945Z","level":"info","event":"                        and date_created < '2025-03-01'","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768969Z","level":"info","event":"                    group by 1","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.768997Z","level":"info","event":"                )","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769031Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769056Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769081Z","level":"info","event":"            select","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769107Z","level":"info","event":"                t0.trx_date,","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769129Z","level":"info","event":"                t0.date_created_count","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769153Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769176Z","level":"info","event":"            from t0","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769199Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769222Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769244Z","level":"info","event":"                    inner join t1","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769266Z","level":"info","event":"                        on t0.trx_date = t1.trx_date","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769288Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769310Z","level":"info","event":"                    inner join t2","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769334Z","level":"info","event":"                        on t0.trx_date = t2.trx_date","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769356Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769377Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769400Z","level":"info","event":"            order by 2","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:31.769423Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:17:32.660977Z","level":"info","event":"Running statement: \n            with\n            \n                t0 as (\n                    select\n                        date(date_created) as trx_date,\n                        count(*) as date_created_count\n                    from savings_account_transaction\n                    \twhere office_info_id in (391)\n                        and date_created >= '2025-01-01'\n                        and date_created < '2025-03-01'\n                    group by 1\n                )\n                ,\n                t1 as (\n                    select\n                        date(last_updated) as trx_date,\n                        count(*) as last_updated_count\n                    from savings_account_transaction\n                    \twhere office_info_id in (391)\n                        and date_created >= '2025-01-01'\n                        and date_created < '2025-03-01'\n                    group by 1\n                )\n                ,\n                t2 as (\n                    select\n                        date(transaction_date) as trx_date,\n                        count(*) as transaction_date_count\n                    from savings_account_transaction\n                    \twhere office_info_id in (391)\n                        and date_created >= '2025-01-01'\n                        and date_created < '2025-03-01'\n                    group by 1\n                )\n                \n\n            select\n                t0.trx_date,\n                t0.date_created_count\n\n            from t0\n\n            \n                    inner join t1\n                        on t0.trx_date = t1.trx_date\n                     \n                    inner join t2\n                        on t0.trx_date = t2.trx_date\n                    \n\n            order by 2\n            , parameters: None","logger":"airflow.task.hooks.airflow.providers.postgres.hooks.postgres.PostgresHook","filename":"sql.py","lineno":861}
+{"timestamp":"2026-05-14T04:18:38.963078Z","level":"info","event":"Rows affected: 43","logger":"airflow.task.hooks.airflow.providers.postgres.hooks.postgres.PostgresHook","filename":"sql.py","lineno":879}
+{"timestamp":"2026-05-14T04:18:39.069159Z","level":"info","event":"             0     1","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069265Z","level":"info","event":"0   2025-02-28    18","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069299Z","level":"info","event":"1   2025-01-29    35","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069323Z","level":"info","event":"2   2025-01-30    46","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069346Z","level":"info","event":"3   2025-02-02    62","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069369Z","level":"info","event":"4   2025-02-27    74","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069390Z","level":"info","event":"5   2025-02-26    79","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069414Z","level":"info","event":"6   2025-02-24   101","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069437Z","level":"info","event":"7   2025-01-22   111","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069460Z","level":"info","event":"8   2025-01-23   134","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069482Z","level":"info","event":"9   2025-02-23   139","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069504Z","level":"info","event":"10  2025-01-26   142","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069531Z","level":"info","event":"11  2025-01-28   145","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069554Z","level":"info","event":"12  2025-02-05   147","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069577Z","level":"info","event":"13  2025-01-05   187","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069600Z","level":"info","event":"14  2025-02-25   190","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069628Z","level":"info","event":"15  2025-01-27   240","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069649Z","level":"info","event":"16  2025-01-01   256","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069671Z","level":"info","event":"17  2025-02-03   264","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069693Z","level":"info","event":"18  2025-01-06   343","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069714Z","level":"info","event":"19  2025-01-02   394","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069736Z","level":"info","event":"20  2025-01-07   519","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069759Z","level":"info","event":"21  2025-02-04   531","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069780Z","level":"info","event":"22  2025-02-06   537","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069803Z","level":"info","event":"23  2025-02-20   614","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069825Z","level":"info","event":"24  2025-01-19   953","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069848Z","level":"info","event":"25  2025-01-08   955","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069871Z","level":"info","event":"26  2025-01-12  1021","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069894Z","level":"info","event":"27  2025-01-14  1045","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069917Z","level":"info","event":"28  2025-02-16  1058","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069940Z","level":"info","event":"29  2025-02-12  1122","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069962Z","level":"info","event":"30  2025-01-20  1197","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069990Z","level":"info","event":"31  2025-02-18  1212","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.070014Z","level":"info","event":"32  2025-01-15  1258","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.070036Z","level":"info","event":"33  2025-01-09  1321","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.070057Z","level":"info","event":"34  2025-02-10  1328","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.070078Z","level":"info","event":"35  2025-02-09  1390","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.070100Z","level":"info","event":"36  2025-02-19  1401","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.070123Z","level":"info","event":"37  2025-01-21  1461","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.070146Z","level":"info","event":"38  2025-01-16  1523","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.070166Z","level":"info","event":"39  2025-01-13  1579","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.070190Z","level":"info","event":"40  2025-02-11  1617","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.070210Z","level":"info","event":"41  2025-02-13  1670","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.070236Z","level":"info","event":"42  2025-02-17  1693","logger":"task.stdout"}
+{"timestamp":"2026-05-14T04:18:39.069490Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.decorators.python._PythonDecoratedOperator","filename":"python.py","lineno":229}
